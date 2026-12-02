@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maatla Mothelesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #FAF8F4;
+    --color-text: #1C1C1E;
+    --color-secondary: #5C5C63;
+    --color-accent: #2B3A8C;
+    --color-rule: #E3DED5;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  header {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  header .name {
+    font-size: 44px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  header nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  @media (max-width: 600px) {
+    header .name {
+      font-size: 36px;
+    }
+
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .top-section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .top-section .photo {
+    flex: 0 0 45%;
+    max-width: 45%;
+  }
+
+  .top-section .photo img {
+    display: block;
+    width: 100%;
+  }
+
+  .top-section .intro {
+    flex: 1;
+  }
+
+  .top-section .one-line {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 24px;
+  }
+
+  @media (max-width: 800px) {
+    .top-section {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .top-section .photo {
+      max-width: 100%;
+      flex: none;
+    }
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 64px 0;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  section:first-child {
+    border-top: none;
+  }
+
+  section h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 24px;
+  }
+
+  .project {
+    margin-bottom: 40px;
+  }
+
+  .project:last-child {
+    margin-bottom: 0;
+  }
+
+  .project h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+
+  .project .label {
+    font-size: 15px;
+    color: var(--color-secondary);
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .project p {
+    margin: 0 0 16px;
+  }
+
+  .project .note {
+    font-size: 15px;
+    color: var(--color-secondary);
+    margin: 0 0 16px;
+  }
+
+  .experience-item,
+  .education-item {
+    margin-bottom: 24px;
+  }
+
+  .experience-item:last-child,
+  .education-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .experience-item .dates,
+  .leadership-item .dates {
+    font-size: 15px;
+    color: var(--color-secondary);
+  }
+
+  .leadership-item {
+    margin-bottom: 16px;
+  }
+
+  .leadership-item:last-child {
+    margin-bottom: 0;
+  }
+
+  #contact p {
+    margin: 0 0 12px;
+  }
+
+  #contact p:last-child {
+    margin-bottom: 0;
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="name">Maatla Mothelesi</p>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="top-section">
+  <div class="photo">
+    <img src="photo.jpg" alt="Portrait of Maatla Mothelesi">
+  </div>
+  <div class="intro">
+    <p class="one-line">MBA candidate in Business Analytics and Machine Learning at Babson College (May 2027), looking for analyst roles at international organizations.</p>
+    <p>I'm an MBA candidate at Babson College concentrating in Business Analytics and Machine Learning. Before business school, I worked in operations in Gaborone, Botswana: first as a loan officer and branch operations supervisor at a microfinance company serving government workers, then as practice manager at a law firm. I'm looking for analyst roles at global organizations, particularly work that affects emerging economies.</p>
+  </div>
+</div>
+
+<main>
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="project">
+      <h3>BabsonAI Labs — company database (SQL, DuckDB, Python)</h3>
+      <p class="label">Question</p>
+      <p>A startup tracks its people, projects, tasks and spending in spreadsheets and chat threads. Who works on what, where does the money go, and who is overloaded?</p>
+      <p class="label">What I built</p>
+      <p>A relational database of five linked tables (people, projects, assignments, tasks, expenses) with keys and rules that reject bad rows, plus eight SQL questions answered from it — for example, finding a project that had spent 205% of its budget and three people committed to more than 40 hours a week. Each answer is checked a second way.</p>
+      <p class="note">BabsonAI Labs is a course scenario; the data is generated, not a real company's.</p>
+      <p><a href="https://github.com/MaatlaM/oim7510/tree/main/projects/db">View the code</a></p>
+    </div>
+
+    <div class="project">
+      <h3>The Shop's Week — weekly operations report (Python, web API)</h3>
+      <p class="label">Question</p>
+      <p>What does an operations manager need to know about the last seven days of orders: volume, revenue, where orders ship, what sells, and what hasn't shipped yet?</p>
+      <p class="label">What I built</p>
+      <p>A report that pulls every order for the past seven days from a paginated web API, calculates revenue by country, the top five products and unshipped orders, and checks itself: the orders collected must match the API's total, and revenue by country must add up to total revenue.</p>
+      <p><a href="https://github.com/MaatlaM/oim7510/blob/main/projects/mp2/weekly-shop-report.py">View the code</a></p>
+    </div>
+
+    <div class="project">
+      <h3>Babson Consulting Experience — launch strategy for a nonprofit hub (Jan–May 2026)</h3>
+      <p class="label">Question</p>
+      <p>How should a Boston-area nonprofit launch a hub that offers business support and workspace to underserved entrepreneurs?</p>
+      <p class="label">What I built</p>
+      <p>A competitor map across workspace providers, networking platforms and accelerators that identified an open market position; an eight-channel acquisition strategy led by partner referrals (10+ partner organizations); and a five-dimension KPI framework tracking entrepreneurs from referral to 12-month business survival. Presented to client leadership.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="experience-item">
+      <h3>Practice Manager, Laurence Khupe Attorneys, Gaborone, Botswana</h3>
+      <p class="dates">Dec 2023–Jul 2025</p>
+      <p>Built a central database of past proposals (RFPs and EOIs) to speed up proposal preparation; rewrote firm policies and employment contracts.</p>
+    </div>
+
+    <div class="experience-item">
+      <h3>Loans &amp; Branch Operations Supervisor, previously Loan Officer, Akalo FinServices, Gaborone, Botswana</h3>
+      <p class="dates">Nov 2021–Nov 2023</p>
+      <p>Built an Excel tracker that reconciled monthly loan repayments and flagged missed payments; set branch procedures for a 9-person team.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="education-item">
+      <p>MBA, Business Analytics and Machine Learning (STEM), Babson College (expected May 2027)</p>
+    </div>
+
+    <div class="education-item">
+      <p>BA, Business, Entrepreneurship and Organizations, Brown University (2022)</p>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <h2>Leadership and recognition</h2>
+
+    <div class="leadership-item">
+      <p>Vice President, Black Graduate Club, Babson <span class="dates">(Fall 2026–present)</span></p>
+    </div>
+
+    <div class="leadership-item">
+      <p>Botswana Top Achiever Scholarship, Government of Botswana</p>
+    </div>
+  </section>
+
+  <section id="languages">
+    <h2>Languages</h2>
+    <p>English (fluent), Setswana (fluent), French (limited working proficiency)</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><a href="https://www.linkedin.com/in/mmothelesi">LinkedIn</a></p>
+    <p><a href="mailto:mmothelesi1@babson.edu">mmothelesi1@babson.edu</a></p>
+  </section>
+</main>
+</body>
+</html>
