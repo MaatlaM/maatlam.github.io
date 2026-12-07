@@ -19,11 +19,10 @@ how to contact me, and that I build analysis on real data, with links to the cod
 
 ## Page order
 1. Header (sticky)
-2. Top section (blue band: name, one line, About, contact links, photo)
-3. Flag stripe
-4. Projects
-5. Background (Experience, Education, Leadership and recognition, Languages)
-6. Contact (blue band)
+2. Top section (plum band: photo, name, one line, About, contact links)
+3. Projects
+4. Background (Experience, Education, Leadership and recognition, Languages)
+5. Contact (plum band)
 
 ## Content
 
@@ -134,34 +133,28 @@ Languages
 - No phone number, no address, no résumé file.
 
 ## Design
-Concept: a white page framed by two bands of Botswana flag blue (top section and
-Contact), with a thin black-and-white stripe under the top band as a reference to the
-flag's black band. Projects lead with their question. Clean, confident, no decoration
-beyond this.
+Concept: a white page framed by two deep plum bands (top section and Contact).
+White text on the bands, near-black text on white, one violet accent family.
+Projects lead with their question. Modern, confident, no decoration beyond this.
 
 ### Layout
-- Header: sticky at the top while scrolling, background #FFFFFF, 1px rule #E5E5E5 along
-  its bottom edge, 64px tall. Name on the left (18px, weight 600); links on the right
-  (16px). On a phone, the links sit below the name if they don't fit beside it.
+- Header: sticky at the top while scrolling, background #FFFFFF, 1px rule #E7E5EE along
+  its bottom edge, 64px tall. Name on the left (18px, weight 600, #16141C); links on the
+  right (16px, #5A3FC0). On a phone, the links sit below the name if they don't fit.
 - Clicking a header link scrolls smoothly to the section, and the section heading is not
   hidden under the sticky header (use scroll-margin-top). If the visitor's device asks
   for reduced motion, jump without smooth scrolling.
-- Top section: a full-width band, background #75AADB, 80px of space above the content.
-  Content up to 1080px wide.
-  On desktop: text on the left (about 58% of the width): name, one line, About, contact
-  links. Photo on the right (about 36% of the width), sitting on the bottom edge of the
-  band (no space below the photo).
-  On a phone: name, one line, About and contact links first; photo below them, full
-  width, at most 320px tall (object-fit: cover, positioned at the top so the face
-  stays in view), sitting on the bottom edge of the band.
-- Flag stripe: directly under the top band, full width: 4px white, then 12px #111111,
-  then 4px white. Nothing else.
+- Top section: a full-width band, background #261B3A, 80px of space above and below the
+  content (40px above and below on a phone). Content up to 1080px wide.
+  On desktop: photo on the left (45% of the width); on the right, vertically centred:
+  name, one line, About, contact links. 56px gap between photo and text.
+  On a phone: photo first (full width, at most 320px tall, object-fit: cover, positioned
+  at the top so the face stays in view), then the text, stacked.
 - Photo: rectangular, no rounded corners, no border, no shadow.
-- Projects: content up to 1080px wide, but text no wider than 720px. 96px of space above
-  the section. 64px between projects, separated by a 1px rule #E5E5E5.
+- Projects: text no wider than 720px, centred within 1080px. 96px of space above the
+  section. 64px between projects, separated by a 1px rule #E7E5EE.
   Each project in this order:
-  1. Label: "01 — BabsonAI Labs — company database" in small text, weight 600,
-     colour #1B4F82
+  1. Label: "01 — BabsonAI Labs — company database" in small text, weight 600, #5A3FC0
   2. The Question as the headline (h3)
   3. Tools line (and dates, if given) in small secondary text
   4. "What I built" label in small secondary text, then the bullets
@@ -170,26 +163,34 @@ beyond this.
 - Background: content up to 960px wide, 96px of space above the section.
   On desktop, a two-column grid: the sub-headings (Experience, Education, Leadership
   and recognition, Languages) in a left column 200px wide; their content in the right
-  column. 48px between each sub-heading row, separated by a 1px rule #E5E5E5.
+  column. 48px between each sub-heading row, separated by a 1px rule #E7E5EE.
   On a phone: one column, sub-heading above its content.
 - Each Experience entry: role in weight 600; organisation line below it in small
   secondary text; then the bullets. 32px between entries.
-- Bullets: small square markers in #1B4F82, 8px between bullets.
-- Contact: a full-width band, background #75AADB, 80px of space above and below the
-  content, 96px of space above the band. Heading "Contact" (h2), then LinkedIn and
-  Email as large links (24px), one per line, in #111111 with an underline.
-- Section headings (h2) for Projects and Background: 40px, weight 700, #111111.
+- Bullets: small square markers in #5A3FC0, 8px between bullets.
+- Section headings (h2) for Projects and Background: a short bar above each one, 32px
+  wide and 3px tall, colour #5A3FC0, 12px of space between the bar and the heading.
+- Contact: a full-width band, background #261B3A, 80px of space above and below the
+  content, 96px of space above the band. A short lilac bar (#C4B5F4, 32px × 3px) above
+  the heading "Contact" (h2, white), then LinkedIn and Email as large links (24px),
+  one per line, white with an underline.
 
 ### Colour
+On white:
 - Page background: #FFFFFF
-- Botswana blue: #75AADB — used only as the background of the top band and the Contact
-  band. Never used for text.
-- Text: #111111 (near-black), including all text on the blue bands
-- Secondary text (labels, dates, tools, organisation lines, notes): #595959
-- Deep blue: #1B4F82 — used only for links on white, project labels and bullet markers
-- Links on the blue bands: #111111, underlined
-- Rules: 1px #E5E5E5
-- Flag stripe: #111111 and #FFFFFF
+- Text: #16141C (near-black)
+- Secondary text (labels, dates, tools, organisation lines, notes): #5E5B6A (cool grey)
+- Accent: #5A3FC0 (violet) — used only for links, project labels, bullet markers,
+  and the bar above section headings
+- Rules: 1px #E7E5EE
+
+On the plum bands:
+- Band background: #261B3A (deep plum)
+- Name, one line and headings: #FFFFFF
+- About text: #D9D2E9 (soft lavender-grey)
+- Links: #FFFFFF, underlined; underline colour #C4B5F4 (lilac)
+- Accent bar on the Contact band: #C4B5F4
+
 - No other colours.
 
 ### Font
@@ -197,15 +198,17 @@ beyond this.
   Fallback: system-ui, sans-serif.
 
 ### Sizes
-- Name in the top band (h1): 72px (48px under 600px wide), weight 700,
-  line-height 1.0, letter-spacing -0.02em
-- One line in the top band: 26px (21px under 600px wide), weight 400, line-height 1.35
-- Section headings (h2): 40px (32px under 600px wide), weight 700
-- Project questions (h3): 26px (22px under 600px wide), weight 600, line-height 1.3
+- Name in the top band (h1): 52px (38px under 600px wide), weight 700,
+  line-height 1.05, letter-spacing -0.02em
+- One line in the top band: 22px (19px under 600px wide), weight 400, line-height 1.4
+- About text: 18px, line-height 1.6
+- Section headings (h2): 36px (30px under 600px wide), weight 700
+- Project questions (h3): 24px (21px under 600px wide), weight 600, line-height 1.3
 - Background sub-headings (h3) and role names: 18px, weight 600
 - Body text and bullets: 18px, line-height 1.6
 - Small text (labels, dates, tools, organisation lines, notes): 15px
 - Header name: 18px, weight 600; header links: 16px
+- Contact links: 24px
 - Links: underlined; underline thicker on hover.
 
 ## Never use

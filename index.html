@@ -6,18 +6,30 @@
 <title>Maatla Mothelesi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --color-bg: #FAF8F4;
-    --color-text: #1C1C1E;
-    --color-secondary: #5C5C63;
-    --color-accent: #2B3A8C;
-    --color-rule: #E3DED5;
+    --plum: #261B3A;
+    --text: #16141C;
+    --secondary: #5E5B6A;
+    --accent: #5A3FC0;
+    --rule: #E7E5EE;
+    --about: #D9D2E9;
+    --lilac: #C4B5F4;
   }
 
   * {
     box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   html, body {
@@ -26,17 +38,22 @@
   }
 
   body {
-    background: var(--color-bg);
-    color: var(--color-text);
-    font-family: "Source Serif 4", Georgia, serif;
+    background: #FFFFFF;
+    color: var(--text);
+    font-family: "Schibsted Grotesk", system-ui, sans-serif;
     font-weight: 400;
     font-size: 18px;
     line-height: 1.6;
   }
 
+  h1, h2, h3 {
+    margin: 0;
+  }
+
   a {
-    color: var(--color-accent);
+    color: var(--accent);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
   }
 
   a:hover {
@@ -48,267 +65,493 @@
     height: auto;
   }
 
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+  }
+
+  /* Header */
   header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header-inner {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 32px 24px;
+    min-height: 64px;
+    padding: 8px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    row-gap: 8px;
   }
 
-  header .name {
-    font-size: 44px;
+  .header-name {
+    font-size: 18px;
     font-weight: 600;
-    margin: 0;
+    color: var(--text);
   }
 
-  header nav {
+  .header-inner nav {
     display: flex;
     gap: 24px;
   }
 
-  @media (max-width: 600px) {
-    header .name {
-      font-size: 36px;
-    }
-
-    header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+  .header-inner nav a {
+    font-size: 16px;
+    color: var(--accent);
   }
 
-  .top-section {
+  /* Top section */
+  .hero {
+    background: var(--plum);
+    padding: 80px 0;
+  }
+
+  .hero-inner {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 0 24px 64px;
+    padding: 0 24px;
     display: flex;
-    gap: 48px;
     align-items: center;
+    gap: 56px;
   }
 
-  .top-section .photo {
+  .hero-photo {
     flex: 0 0 45%;
     max-width: 45%;
   }
 
-  .top-section .photo img {
+  .hero-photo img {
     display: block;
     width: 100%;
   }
 
-  .top-section .intro {
+  .hero-text {
     flex: 1;
   }
 
-  .top-section .one-line {
-    font-size: 20px;
-    font-weight: 600;
-    margin: 0 0 24px;
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
   }
 
-  @media (max-width: 800px) {
-    .top-section {
+  .hero .one-line {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #FFFFFF;
+    margin-top: 24px;
+  }
+
+  .hero .about {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--about);
+    margin-top: 24px;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .hero-links a {
+    color: #FFFFFF;
+    text-decoration-color: var(--lilac);
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      padding: 40px 0;
+    }
+
+    .hero-inner {
       flex-direction: column;
       align-items: stretch;
+      gap: 40px;
     }
 
-    .top-section .photo {
-      max-width: 100%;
+    .hero-photo {
       flex: none;
+      max-width: 100%;
+    }
+
+    .hero-photo img {
+      max-height: 320px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+    }
+
+    .hero .one-line {
+      font-size: 19px;
     }
   }
 
-  main {
-    max-width: 720px;
+  /* Section headings */
+  h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-bar {
+    width: 32px;
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 600px) {
+    h2 {
+      font-size: 30px;
+    }
+  }
+
+  /* Projects */
+  #projects {
+    scroll-margin-top: 64px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 96px 24px 0;
   }
 
-  section {
-    padding: 64px 0;
-    border-top: 1px solid var(--color-rule);
-  }
-
-  section:first-child {
-    border-top: none;
-  }
-
-  section h2 {
-    font-size: 24px;
-    font-weight: 600;
-    margin: 0 0 24px;
+  #projects > h2,
+  #projects > .section-bar {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .project {
-    margin-bottom: 40px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding-top: 64px;
+    border-top: 1px solid var(--rule);
   }
 
-  .project:last-child {
-    margin-bottom: 0;
+  .project:first-of-type {
+    padding-top: 40px;
+    border-top: none;
+  }
+
+  .project-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
   }
 
   .project h3 {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 600;
-    margin: 0 0 12px;
+    line-height: 1.3;
+    margin-top: 8px;
   }
 
-  .project .label {
+  @media (max-width: 600px) {
+    .project h3 {
+      font-size: 21px;
+    }
+  }
+
+  .project-tools {
     font-size: 15px;
-    color: var(--color-secondary);
+    color: var(--secondary);
+    margin-top: 12px;
+  }
+
+  .project-built-label {
+    font-size: 15px;
+    color: var(--secondary);
+    margin-top: 16px;
+  }
+
+  .project ul {
+    margin-top: 8px;
+  }
+
+  .project-note {
+    font-size: 15px;
+    color: var(--secondary);
+    margin-top: 16px;
+  }
+
+  .project-link {
+    margin-top: 16px;
+  }
+
+  /* Background */
+  #background {
+    scroll-margin-top: 64px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 96px 24px 0;
+  }
+
+  .background-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .background-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .background-row h3 {
+    font-size: 18px;
     font-weight: 600;
-    margin: 0 0 4px;
   }
 
-  .project p {
-    margin: 0 0 16px;
+  @media (max-width: 600px) {
+    .background-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
   }
 
-  .project .note {
+  .experience-entry {
+    margin-bottom: 32px;
+  }
+
+  .experience-entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .experience-entry .role {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .experience-entry .org-line {
     font-size: 15px;
-    color: var(--color-secondary);
-    margin: 0 0 16px;
+    color: var(--secondary);
+    margin-top: 4px;
   }
 
-  .experience-item,
-  .education-item {
+  .experience-entry ul {
+    margin-top: 12px;
+  }
+
+  .background-row ul li {
+    margin-bottom: 8px;
+  }
+
+  /* Contact */
+  #contact {
+    scroll-margin-top: 64px;
+    background: var(--plum);
+    margin-top: 96px;
+    padding: 80px 24px;
+  }
+
+  .contact-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .contact-inner h2 {
+    color: #FFFFFF;
     margin-bottom: 24px;
   }
 
-  .experience-item:last-child,
-  .education-item:last-child {
-    margin-bottom: 0;
+  .contact-inner .section-bar {
+    background: var(--lilac);
   }
 
-  .experience-item .dates,
-  .leadership-item .dates {
-    font-size: 15px;
-    color: var(--color-secondary);
+  .contact-inner a {
+    display: block;
+    font-size: 24px;
+    color: #FFFFFF;
+    text-decoration-color: var(--lilac);
+    margin-top: 12px;
   }
 
-  .leadership-item {
-    margin-bottom: 16px;
-  }
-
-  .leadership-item:last-child {
-    margin-bottom: 0;
-  }
-
-  #contact p {
-    margin: 0 0 12px;
-  }
-
-  #contact p:last-child {
-    margin-bottom: 0;
+  .contact-inner a:first-of-type {
+    margin-top: 0;
   }
 </style>
 </head>
 <body>
 <header>
-  <p class="name">Maatla Mothelesi</p>
-  <nav>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <div class="header-inner">
+    <span class="header-name">Maatla Mothelesi</span>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<div class="top-section">
-  <div class="photo">
-    <img src="photo.jpg" alt="Portrait of Maatla Mothelesi">
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-photo">
+      <img src="photo.jpg" alt="Portrait of Maatla Mothelesi">
+    </div>
+    <div class="hero-text">
+      <h1>Maatla Mothelesi</h1>
+      <p class="one-line">MBA candidate in Business Analytics and Machine Learning at Babson College (May 2027), looking for analyst roles at international organizations.</p>
+      <p class="about">Before business school, I worked in operations in Gaborone, Botswana: first as a loan officer and branch operations supervisor at a microfinance company serving government workers, then as practice manager at a law firm. I'm looking for analyst roles at global organizations, particularly work that affects emerging economies.</p>
+      <div class="hero-links">
+        <a href="https://www.linkedin.com/in/mmothelesi">LinkedIn</a>
+        <a href="mailto:mmothelesi1@babson.edu">Email</a>
+      </div>
+    </div>
   </div>
-  <div class="intro">
-    <p class="one-line">MBA candidate in Business Analytics and Machine Learning at Babson College (May 2027), looking for analyst roles at international organizations.</p>
-    <p>I'm an MBA candidate at Babson College concentrating in Business Analytics and Machine Learning. Before business school, I worked in operations in Gaborone, Botswana: first as a loan officer and branch operations supervisor at a microfinance company serving government workers, then as practice manager at a law firm. I'm looking for analyst roles at global organizations, particularly work that affects emerging economies.</p>
+</section>
+
+<section id="projects">
+  <div class="section-bar"></div>
+  <h2>Projects</h2>
+
+  <div class="project">
+    <p class="project-label">01 — BabsonAI Labs — company database</p>
+    <h3>A startup tracks its people, projects, tasks and spending in spreadsheets and chat threads. Who works on what, where does the money go, and who is overloaded?</h3>
+    <p class="project-tools">Tools: SQL · DuckDB · Python</p>
+    <p class="project-built-label">What I built</p>
+    <ul>
+      <li>A relational database of five linked tables (people, projects, assignments, tasks, expenses), with keys and rules that reject bad rows</li>
+      <li>Eight SQL questions answered from it — for example, a project that had spent 205% of its budget and three people committed to more than 40 hours a week</li>
+      <li>A second, independent check on each answer</li>
+    </ul>
+    <p class="project-note">Note: BabsonAI Labs is a course scenario; the data is generated, not a real company's.</p>
+    <p class="project-link"><a href="https://github.com/MaatlaM/oim7510/tree/main/projects/db">View the code</a></p>
   </div>
-</div>
 
-<main>
-  <section id="projects">
-    <h2>Projects</h2>
+  <div class="project">
+    <p class="project-label">02 — The Shop's Week — weekly operations report</p>
+    <h3>What does an operations manager need to know about the last seven days of orders: volume, revenue, where orders ship, what sells, and what hasn't shipped yet?</h3>
+    <p class="project-tools">Tools: Python · web API</p>
+    <p class="project-built-label">What I built</p>
+    <ul>
+      <li>A report that pulls every order for the past seven days from a paginated web API</li>
+      <li>Revenue by country, the top five products and a list of unshipped orders</li>
+      <li>Built-in checks: orders collected must match the API's total, and revenue by country must add up to total revenue</li>
+    </ul>
+    <p class="project-link"><a href="https://github.com/MaatlaM/oim7510/blob/main/projects/mp2/weekly-shop-report.py">View the code</a></p>
+  </div>
 
-    <div class="project">
-      <h3>BabsonAI Labs — company database (SQL, DuckDB, Python)</h3>
-      <p class="label">Question</p>
-      <p>A startup tracks its people, projects, tasks and spending in spreadsheets and chat threads. Who works on what, where does the money go, and who is overloaded?</p>
-      <p class="label">What I built</p>
-      <p>A relational database of five linked tables (people, projects, assignments, tasks, expenses) with keys and rules that reject bad rows, plus eight SQL questions answered from it — for example, finding a project that had spent 205% of its budget and three people committed to more than 40 hours a week. Each answer is checked a second way.</p>
-      <p class="note">BabsonAI Labs is a course scenario; the data is generated, not a real company's.</p>
-      <p><a href="https://github.com/MaatlaM/oim7510/tree/main/projects/db">View the code</a></p>
+  <div class="project">
+    <p class="project-label">03 — Babson Consulting Experience — launch strategy for a nonprofit hub</p>
+    <h3>How should a Boston-area nonprofit launch a hub that offers business support and workspace to underserved entrepreneurs?</h3>
+    <p class="project-tools">Tools: Market research · Go-to-market strategy · KPI design · Jan–May 2026</p>
+    <p class="project-built-label">What I built</p>
+    <ul>
+      <li>A competitor map across workspace providers, networking platforms and accelerators that identified an open market position</li>
+      <li>An eight-channel acquisition strategy led by partner referrals, organising 10+ partner organizations by strategic role</li>
+      <li>A five-dimension KPI framework tracking entrepreneurs from referral to 12-month business survival, presented to client leadership</li>
+    </ul>
+  </div>
+</section>
+
+<section id="background">
+  <div class="section-bar"></div>
+  <h2>Background</h2>
+
+  <div class="background-row">
+    <h3>Experience</h3>
+    <div>
+      <div class="experience-entry">
+        <p class="role">Practice Manager</p>
+        <p class="org-line">Laurence Khupe Attorneys · Gaborone, Botswana · Dec 2023–Jul 2025</p>
+        <ul>
+          <li>Built a central database of past Requests for Proposals and Expressions of Interest to speed up proposal preparation</li>
+          <li>Updated firm policies last revised in 2019 and drafted new Code of Conduct and Business Continuity Management policies</li>
+          <li>Standardised HR onboarding and staff performance-tracking procedures</li>
+        </ul>
+      </div>
+      <div class="experience-entry">
+        <p class="role">Loans &amp; Branch Operations Supervisor</p>
+        <p class="org-line">Akalo FinServices · Gaborone, Botswana · Mar 2023–Nov 2023</p>
+        <ul>
+          <li>Built an Excel tracker that reconciled monthly loan repayments and flagged partial or missed payments for follow-up</li>
+          <li>Introduced standardised loan-processing templates to reduce onboarding documentation errors</li>
+          <li>Set branch procedures for loan approvals, document verification, dispute resolution and reporting for a 9-person team</li>
+        </ul>
+      </div>
+      <div class="experience-entry">
+        <p class="role">Loan Officer</p>
+        <p class="org-line">Akalo FinServices · Gaborone, Botswana · Nov 2021–Feb 2023</p>
+        <ul>
+          <li>Processed and managed loan portfolios in line with KYC requirements</li>
+          <li>Grew the client base through targeted community outreach</li>
+          <li>Designed the company logo and marketing materials</li>
+        </ul>
+      </div>
     </div>
+  </div>
 
-    <div class="project">
-      <h3>The Shop's Week — weekly operations report (Python, web API)</h3>
-      <p class="label">Question</p>
-      <p>What does an operations manager need to know about the last seven days of orders: volume, revenue, where orders ship, what sells, and what hasn't shipped yet?</p>
-      <p class="label">What I built</p>
-      <p>A report that pulls every order for the past seven days from a paginated web API, calculates revenue by country, the top five products and unshipped orders, and checks itself: the orders collected must match the API's total, and revenue by country must add up to total revenue.</p>
-      <p><a href="https://github.com/MaatlaM/oim7510/blob/main/projects/mp2/weekly-shop-report.py">View the code</a></p>
-    </div>
+  <div class="background-row">
+    <h3>Education</h3>
+    <ul>
+      <li>MBA, Business Analytics and Machine Learning (STEM) — Babson College · expected May 2027</li>
+      <li>BA, Business, Entrepreneurship and Organizations — Brown University · 2022</li>
+    </ul>
+  </div>
 
-    <div class="project">
-      <h3>Babson Consulting Experience — launch strategy for a nonprofit hub (Jan–May 2026)</h3>
-      <p class="label">Question</p>
-      <p>How should a Boston-area nonprofit launch a hub that offers business support and workspace to underserved entrepreneurs?</p>
-      <p class="label">What I built</p>
-      <p>A competitor map across workspace providers, networking platforms and accelerators that identified an open market position; an eight-channel acquisition strategy led by partner referrals (10+ partner organizations); and a five-dimension KPI framework tracking entrepreneurs from referral to 12-month business survival. Presented to client leadership.</p>
-    </div>
-  </section>
+  <div class="background-row">
+    <h3>Leadership and recognition</h3>
+    <ul>
+      <li>Vice President, Black Graduate Club, Babson · Fall 2026–present</li>
+      <li>Botswana Top Achiever Scholarship, Government of Botswana</li>
+    </ul>
+  </div>
 
-  <section id="experience">
-    <h2>Experience</h2>
+  <div class="background-row">
+    <h3>Languages</h3>
+    <ul>
+      <li>English (fluent), Setswana (fluent), French (limited working proficiency)</li>
+    </ul>
+  </div>
+</section>
 
-    <div class="experience-item">
-      <h3>Practice Manager, Laurence Khupe Attorneys, Gaborone, Botswana</h3>
-      <p class="dates">Dec 2023–Jul 2025</p>
-      <p>Built a central database of past proposals (RFPs and EOIs) to speed up proposal preparation; rewrote firm policies and employment contracts.</p>
-    </div>
-
-    <div class="experience-item">
-      <h3>Loans &amp; Branch Operations Supervisor, previously Loan Officer, Akalo FinServices, Gaborone, Botswana</h3>
-      <p class="dates">Nov 2021–Nov 2023</p>
-      <p>Built an Excel tracker that reconciled monthly loan repayments and flagged missed payments; set branch procedures for a 9-person team.</p>
-    </div>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-
-    <div class="education-item">
-      <p>MBA, Business Analytics and Machine Learning (STEM), Babson College (expected May 2027)</p>
-    </div>
-
-    <div class="education-item">
-      <p>BA, Business, Entrepreneurship and Organizations, Brown University (2022)</p>
-    </div>
-  </section>
-
-  <section id="leadership">
-    <h2>Leadership and recognition</h2>
-
-    <div class="leadership-item">
-      <p>Vice President, Black Graduate Club, Babson <span class="dates">(Fall 2026–present)</span></p>
-    </div>
-
-    <div class="leadership-item">
-      <p>Botswana Top Achiever Scholarship, Government of Botswana</p>
-    </div>
-  </section>
-
-  <section id="languages">
-    <h2>Languages</h2>
-    <p>English (fluent), Setswana (fluent), French (limited working proficiency)</p>
-  </section>
-
-  <section id="contact">
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-bar"></div>
     <h2>Contact</h2>
-    <p><a href="https://www.linkedin.com/in/mmothelesi">LinkedIn</a></p>
-    <p><a href="mailto:mmothelesi1@babson.edu">mmothelesi1@babson.edu</a></p>
-  </section>
-</main>
+    <a href="https://www.linkedin.com/in/mmothelesi">LinkedIn</a>
+    <a href="mailto:mmothelesi1@babson.edu">Email</a>
+  </div>
+</section>
 </body>
 </html>
